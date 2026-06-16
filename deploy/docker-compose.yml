@@ -1,0 +1,91 @@
+version: '3.8'
+
+services:
+  node-1:
+    build:
+      context: ../
+      dockerfile: deploy/Dockerfile
+    container_name: kv-node-1
+    command: ["-id=node-1", "-addr=0.0.0.0:50051", "-peers=node-1=node-1:50051,node-2=node-2:50051,node-3=node-3:50051,node-4=node-4:50051,node-5=node-5:50051", "-metrics-port=2112"]
+    ports:
+      - "50051:50051"
+      - "2112:2112"
+    volumes:
+      - node1-data:/data
+    networks:
+      kv-net:
+        ipv4_address: 172.20.0.11
+
+  node-2:
+    build:
+      context: ../
+      dockerfile: deploy/Dockerfile
+    container_name: kv-node-2
+    command: ["-id=node-2", "-addr=0.0.0.0:50051", "-peers=node-1=node-1:50051,node-2=node-2:50051,node-3=node-3:50051,node-4=node-4:50051,node-5=node-5:50051", "-metrics-port=2112"]
+    ports:
+      - "50052:50051"
+      - "2113:2112"
+    volumes:
+      - node2-data:/data
+    networks:
+      kv-net:
+        ipv4_address: 172.20.0.12
+
+  node-3:
+    build:
+      context: ../
+      dockerfile: deploy/Dockerfile
+    container_name: kv-node-3
+    command: ["-id=node-3", "-addr=0.0.0.0:50051", "-peers=node-1=node-1:50051,node-2=node-2:50051,node-3=node-3:50051,node-4=node-4:50051,node-5=node-5:50051", "-metrics-port=2112"]
+    ports:
+      - "50053:50051"
+      - "2114:2112"
+    volumes:
+      - node3-data:/data
+    networks:
+      kv-net:
+        ipv4_address: 172.20.0.13
+
+  node-4:
+    build:
+      context: ../
+      dockerfile: deploy/Dockerfile
+    container_name: kv-node-4
+    command: ["-id=node-4", "-addr=0.0.0.0:50051", "-peers=node-1=node-1:50051,node-2=node-2:50051,node-3=node-3:50051,node-4=node-4:50051,node-5=node-5:50051", "-metrics-port=2112"]
+    ports:
+      - "50054:50051"
+      - "2115:2112"
+    volumes:
+      - node4-data:/data
+    networks:
+      kv-net:
+        ipv4_address: 172.20.0.14
+
+  node-5:
+    build:
+      context: ../
+      dockerfile: deploy/Dockerfile
+    container_name: kv-node-5
+    command: ["-id=node-5", "-addr=0.0.0.0:50051", "-peers=node-1=node-1:50051,node-2=node-2:50051,node-3=node-3:50051,node-4=node-4:50051,node-5=node-5:50051", "-metrics-port=2112"]
+    ports:
+      - "50055:50051"
+      - "2116:2112"
+    volumes:
+      - node5-data:/data
+    networks:
+      kv-net:
+        ipv4_address: 172.20.0.15
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
+  node4-data:
+  node5-data:
+
+networks:
+  kv-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

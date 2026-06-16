@@ -1,0 +1,15 @@
+# Compiled binaries
+*.exe
+distributed-kv
+kv-client
+kv-benchmark
+
+# Go SDK folder
+go-sdk/
+
+# Local runtime data
+data/
+
+# OS specific files
+.DS_Store
+Thumbs.db
